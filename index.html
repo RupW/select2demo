@@ -90,6 +90,8 @@
     });
 
     $('#resetValue').click(function() {
+        // All of undefined, null, and empty string work OK
+        // Value logged afterwards is the empty string
         $('select').val(undefined).trigger('change');
         logValue();
     });
