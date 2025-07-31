@@ -69,14 +69,31 @@
   </optgroup>
 </select>
 
+<div style="margin-top: 1em;">
+<button id="resetValue">Reset value</button>
+</div>
+
 <script>
+    function logValue() {
+        const s = document.querySelector('select');
+        console.log(`value = '${s.value}' (${typeof s.value})`);
+    }
+
     $(document).ready(function() {
+        logValue();
+
         $('select').select2({
             placeholder: "Select a state",
             allowClear: true,
             width: '100%'
         });
     });
+
+    $('#resetValue').click(function() {
+        $('select').val(undefined).trigger('change');
+        logValue();
+    });
+
 </script>
 </body>
 </html>
