@@ -70,7 +70,8 @@
 </select>
 
 <div style="margin-top: 1em;">
-<button id="resetValue">Reset value</button>
+    <button id="resetValue">Reset value</button>
+    <button id="changePlaceholder">Change placeholder</button>
 </div>
 
 <script>
@@ -82,11 +83,12 @@
     $(document).ready(function() {
         logValue();
 
-        $('select').select2({
+        const s2o = $('select').select2({
             placeholder: "Select a state",
             allowClear: true,
             width: '100%'
         });
+        console.log(s2o);
     });
 
     $('#resetValue').click(function() {
@@ -94,6 +96,24 @@
         // Value logged afterwards is the empty string
         $('select').val(undefined).trigger('change');
         logValue();
+    });
+
+    $('#changePlaceholder').click(function() {
+        // Change the placeholder to something else
+        $('select').data('placeholder', 'The new placeholder');
+
+        // Copilot's way: reinit select2
+        $('select') /*.select2('destroy')*/ .select2({
+            allowClear: true,
+            width: '100%'
+        });
+
+        // Ideas: https://stackoverflow.com/q/19062933/243245
+        // const placeholder = $('select').find('.select2-selection__placeholder');
+        // placeholder.html("The new placeholder");
+        // console.log(placeholder);
+        // const p2 = $('.select2-selection__placeholder');
+        // console.log(p2);
     });
 
 </script>
